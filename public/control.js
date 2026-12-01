@@ -497,7 +497,12 @@ function runSimTick() {
   markUpdatedNow();
 }
 
+function clearPreviewModeActive() {
+  document.querySelectorAll("[data-preview-mode]").forEach((b) => b.classList.remove("active"));
+}
+
 function toggleSimulation() {
+  clearPreviewModeActive();
   if (stopSimTimer) {
     stopSimTimer();
     stopSimTimer = null;
@@ -516,6 +521,8 @@ function toggleSimulation() {
 document.querySelectorAll("[data-preview-mode]").forEach((btn) => {
   btn.addEventListener("click", () => {
     if (stopSimTimer) toggleSimulation();
+    clearPreviewModeActive();
+    btn.classList.add("active");
     const mode = btn.dataset.previewMode;
     const prevMetrics = { ...currentMetrics };
     const next = {};
@@ -532,8 +539,9 @@ document.querySelectorAll("[data-preview-mode]").forEach((btn) => {
     syncPreview();
     transport.updateMetrics(next);
     markUpdatedNow();
-    showToast(`Đang thử trạng thái: ${btn.textContent.replace("Thử: ", "")}`, {
+    showToast(`Đang thử trạng thái: ${btn.textContent}`, {
       onUndo: () => {
+        clearPreviewModeActive();
         currentMetrics = prevMetrics;
         syncPreview();
         transport.updateMetrics(prevMetrics);
@@ -546,6 +554,7 @@ btnSimulate.addEventListener("click", toggleSimulation);
 
 btnReset.addEventListener("click", () => {
   if (stopSimTimer) toggleSimulation();
+  clearPreviewModeActive();
   const prevStations = stations.map((s) => ({ ...s, metrics: { ...s.metrics } }));
   const empty = {};
   for (const p of PARAM_DEFS) empty[p.key] = null;
