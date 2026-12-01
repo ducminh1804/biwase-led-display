@@ -181,7 +181,7 @@ function applyVisibleParams(visibleParams) {
     unitGroup.classList.toggle("hidden-col", visiblePollutants === 0);
     if (visiblePollutants > 0) {
       unitGroup.style.gridColumn = `1 / span ${visiblePollutants}`;
-      unitGroup.style.marginRight = hasVisibleOp ? "18px" : "0";
+      unitGroup.style.marginRight = "0";
     }
   }
 

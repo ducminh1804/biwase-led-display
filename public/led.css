@@ -232,11 +232,6 @@ body {
   overflow: hidden;
 }
 
-/* Khoảng tách rộng hơn giữa Nhóm Ô nhiễm và Nhóm Vận hành (22px vs 6px trong nhóm) */
-.metric-col.group-last {
-  margin-right: 18px;
-}
-
 .metric-col.group-op {
   border-top-color: #ffb800;
 }
@@ -363,7 +358,6 @@ body.embedded-preview .metric-col:hover {
 
 .unit-group {
   grid-column: 1 / span 7;
-  margin-right: 18px;
   font-size: 1.22cqw;
   color: #38bdf8;
   gap: 0.65cqw;
