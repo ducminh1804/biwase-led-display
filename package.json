@@ -1,0 +1,15 @@
+{
+  "name": "biwase-led-display",
+  "version": "1.0.0",
+  "description": "App Desktop trình chiếu bảng quan trắc khí thải BIWASE cho màn hình LED 6720x960mm (7:1)",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "app": "electron .",
+    "web": "node web/server.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

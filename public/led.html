@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>BIWASE LED Output</title>
+  <link rel="stylesheet" href="led.css" />
+</head>
+<body>
+  <div class="led-stage" id="ledStage">
+    <div class="view view-live active" id="viewLive">
+      <div class="board">
+        <header class="board-header">
+          <div class="header-logo">
+            <img id="headerLogoImg" alt="Logo" hidden />
+            <span id="headerLogoText">LOGO</span>
+          </div>
+
+          <div class="header-title">
+            <div class="title-line-1">
+              CÔNG TY CP - TỔNG CÔNG TY NƯỚC - MÔI TRƯỜNG BÌNH DƯƠNG (BIWASE)
+            </div>
+            <div class="title-line-2">
+              CÔNG TY TNHH MTV LIÊN HỢP KHOA HỌC - CÔNG NGHỆ - MÔI TRƯỜNG BIWASE (BIWASE E.T.S)
+            </div>
+            <div class="title-line-3">
+              KHU LIÊN HỢP XỬ LÝ CHẤT THẢI BÌNH DƯƠNG
+            </div>
+          </div>
+
+          <div class="header-station">
+            <div class="station-progress"><div class="station-progress-fill" id="stationProgressFill"></div></div>
+            <div class="station-name" id="ledStationName">TRẠM XỬ LÝ KHÍ THẢI · ỐNG KHÓI 5M</div>
+            <div class="station-time">
+              <span class="station-clock" id="ledClock">00:00:00</span>
+              <span class="station-date" id="ledDate">--/--/----</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="metrics-section">
+          <div class="metrics-grid">
+            <!-- Nhóm 1: Chất ô nhiễm (mg/Nm³) -->
+            <div class="metric-col group-pollutant" data-col="so2">
+              <div class="metric-name">SO<sub>2</sub></div>
+              <div class="metric-val empty" data-param="so2">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant" data-col="co">
+              <div class="metric-name">CO</div>
+              <div class="metric-val empty" data-param="co">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant" data-col="no">
+              <div class="metric-name">NO</div>
+              <div class="metric-val empty" data-param="no">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant" data-col="no2">
+              <div class="metric-name">NO<sub>2</sub></div>
+              <div class="metric-val empty" data-param="no2">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant" data-col="nox">
+              <div class="metric-name">NO<sub>x</sub></div>
+              <div class="metric-val empty" data-param="nox">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant" data-col="hcl">
+              <div class="metric-name">HCl</div>
+              <div class="metric-val empty" data-param="hcl">---</div>
+            </div>
+
+            <div class="metric-col group-pollutant group-last" data-col="pm">
+              <div class="metric-name">PM</div>
+              <div class="metric-val empty" data-param="pm">---</div>
+            </div>
+
+            <!-- Nhóm 2: Thông số vận hành -->
+            <div class="metric-col group-op" data-col="o2">
+              <div class="metric-name">O<sub>2</sub></div>
+              <div class="metric-val empty" data-param="o2">---</div>
+            </div>
+
+            <div class="metric-col group-op" data-col="flow">
+              <div class="metric-name">FLOW</div>
+              <div class="metric-val empty" data-param="flow">---</div>
+            </div>
+
+            <div class="metric-col group-op" data-col="temp">
+              <div class="metric-name">TEMP</div>
+              <div class="metric-val empty" data-param="temp">---</div>
+            </div>
+
+            <div class="metric-col group-op" data-col="p">
+              <div class="metric-name">P</div>
+              <div class="metric-val empty" data-param="p">---</div>
+            </div>
+          </div>
+
+          <div class="units-row">
+            <div class="metric-unit unit-group"><span>mg/Nm<sup>3</sup></span></div>
+            <div class="metric-unit unit-op">%</div>
+            <div class="metric-unit unit-op">Nm<sup>3</sup>/h</div>
+            <div class="metric-unit unit-op">°C</div>
+            <div class="metric-unit unit-op">kPa</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/transport.js"></script>
+  <script src="led.js"></script>
+</body>
+</html>

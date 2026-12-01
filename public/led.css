@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  overflow: hidden;
+  /* Bahnschrift (DIN-inspired trên Windows) cho chữ số hẹp, cao, hiện đại và phân biệt rõ HCl */
+  font-family: "Bahnschrift", "DIN Condensed", "Barlow Condensed", "Segoe UI", Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Luôn bám sát góc trên-trái (0, 0) của màn hình LED */
+.led-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2688px;
+  height: 384px;
+  transform-origin: top left;
+  overflow: hidden;
+  container-type: size;
+  background: #000000;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* =========================================================
+   DASHBOARD LED HIỆN ĐẠI (Sân bay / Tesla style trên nền đen)
+   ========================================================= */
+.board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 34% 66%;
+  background: #000000;
+  padding: 4px 6px;
+  gap: 5px;
+}
+
+.board-header {
+  display: grid;
+  grid-template-columns: 4.7cqw minmax(0, 1fr) 23%;
+  align-items: center;
+  background: #000000;
+  gap: 12px;
+}
+
+.header-logo {
+  width: 4.7cqw;
+  height: 4.7cqw;
+  background: #000000;
+  color: #b8c7d9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.35cqw;
+  letter-spacing: 0.06em;
+  padding: 0;
+  overflow: hidden;
+}
+
+.header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-logo img[hidden],
+.header-logo span[hidden] {
+  display: none;
+}
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 0.4cqw;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.title-line-1,
+.title-line-2,
+.title-line-3 {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Thứ bậc rõ ràng: Công ty mẹ -> Công ty con (cyan) -> Khu liên hợp (to nhất, trắng sáng) */
+.title-line-1 {
+  color: #b8c7d9;
+  font-weight: 500;
+  font-size: 0.98cqw;
+  letter-spacing: 0.03em;
+}
+
+.title-line-2 {
+  color: #00c8ff;
+  font-weight: 600;
+  font-size: 1.02cqw;
+  letter-spacing: 0.03em;
+}
+
+.title-line-3 {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.52cqw;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.header-station {
+  position: relative;
+  background: #06101f;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(0.2cqw + 3px) 0.6cqw 0.2cqw;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.station-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #142238;
+}
+
+.station-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #ffb800;
+}
+
+.station-name {
+  color: #ffb800;
+  font-weight: 700;
+  font-size: 1.15cqw;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.station-time {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.station-clock {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.45cqw;
+  letter-spacing: 0.04em;
+}
+
+.station-date {
+  color: #b8c7d9;
+  font-weight: 500;
+  font-size: 1.05cqw;
+}
+
+/* =========================================================
+   HAI NHÓM KÊNH: Ô nhiễm (1-7, Cyan) & Vận hành (8-11, Amber/White)
+   ========================================================= */
+.metrics-section {
+  /* Cột 1-7: SO2..PM (mg/Nm3) | Cột 8-11: O2, FLOW (rộng), TEMP, P */
+  --col-tracks: 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.85fr 1.45fr 0.95fr 0.95fr;
+  display: grid;
+  grid-template-rows: 81% 19%;
+  height: 100%;
+  background: #000000;
+  gap: 3px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: var(--col-tracks);
+  height: 100%;
+  background: #000000;
+  gap: 4px;
+}
+
+.metric-col {
+  background: #06101f;
+  border-radius: 3px;
+  border-top: 3px solid #00c8ff;
+  display: grid;
+  grid-template-rows: 26% 1fr;
+  padding: 2px 3px 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Khoảng tách rộng hơn giữa Nhóm Ô nhiễm và Nhóm Vận hành */
+.metric-col.group-last {
+  margin-right: 6px;
+}
+
+.metric-col.group-op {
+  border-top-color: #ffb800;
+}
+
+/* Khi có cảnh báo / vượt ngưỡng thì thanh màu trên đầu ô đổi theo mức độ */
+.metric-col.state-warn {
+  border-top-color: #ffb800;
+}
+
+.metric-col.state-alert {
+  border-top-color: #ff3b30;
+  box-shadow: inset 0 0 0 2px #ff3b30;
+}
+
+.metric-name {
+  color: #00c8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.32cqw;
+  letter-spacing: 0.03em;
+}
+
+.metric-col.group-op .metric-name {
+  color: #ffd166;
+}
+
+.metric-name sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  top: 0.28em;
+}
+
+.metric-val {
+  color: #00ff88;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-stretch: condensed;
+  font-size: 2.95cqw;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  padding: 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Mất tín hiệu: trắng nhấp nháy chậm */
+.metric-val.empty {
+  color: #ffffff;
+  font-weight: 600;
+  animation: led-missing-blink 2s ease-in-out infinite;
+}
+
+/* Gần ngưỡng: hổ phách #FFB800 */
+.metric-val.warn {
+  color: #ffb800;
+}
+
+/* Vượt ngưỡng: đỏ cam #FF3B30 + ký hiệu ▲ + nhấp nháy 1 Hz */
+.metric-val.alert {
+  color: #ff3b30;
+  animation: led-alert-pulse 1s ease-in-out infinite;
+}
+
+.metric-val.alert::after {
+  content: "▲";
+  font-size: 0.48em;
+  margin-left: 0.16em;
+}
+
+@keyframes led-alert-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes led-missing-blink {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+body.embedded-preview .metric-col {
+  cursor: pointer !important;
+}
+
+body.embedded-preview .metric-col:hover {
+  background: #0c1c36;
+}
+
+/* =========================================================
+   HÀNG ĐƠN VỊ CÓ DẤU NGOẶC NHÓM THẲNG HÀNG
+   ========================================================= */
+.units-row {
+  display: grid;
+  grid-template-columns: var(--col-tracks);
+  height: 100%;
+  background: #000000;
+  gap: 4px;
+}
+
+.metric-unit {
+  background: #000000;
+  color: #b8c7d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.15cqw;
+}
+
+.unit-group {
+  grid-column: 1 / span 7;
+  margin-right: 6px;
+  font-size: 1.25cqw;
+  color: #00c8ff;
+  gap: 0.65cqw;
+  padding: 0 0.4cqw;
+}
+
+.unit-group::before,
+.unit-group::after {
+  content: "";
+  flex: 1;
+  height: 7px;
+  border-bottom: 2px solid #1e4b66;
+  transform: translateY(-3px);
+}
+
+.unit-group::before {
+  border-left: 2px solid #1e4b66;
+}
+
+.unit-group::after {
+  border-right: 2px solid #1e4b66;
+}
+
+.metric-unit sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  top: -0.32em;
+}
+
+/* =========================================================
+   TẦNG BỐ CỤC THEO MẬT ĐỘ ĐIỂM ẢNH
+   ========================================================= */
+
+/* tier-m (P4 / P5 / P6, cao 160–299px): tiêu đề rút gọn còn 1 dòng */
+.tier-m .board {
+  grid-template-rows: 28% 72%;
+  padding: 2px 4px;
+  gap: 3px;
+}
+
+.tier-m .title-line-1,
+.tier-m .title-line-2 {
+  display: none;
+}
+
+.tier-m .title-line-3 {
+  font-size: 2.2cqw;
+  margin-top: 0;
+}
+
+.tier-m .station-name {
+  font-size: 1.15cqw;
+}
+
+.tier-m .station-date {
+  display: none;
+}
+
+/* tier-s (P8 / P10, cao < 160px): bỏ tiêu đề, dồn toàn bộ chỗ cho số liệu */
+.tier-s .board {
+  grid-template-rows: 100%;
+  padding: 2px;
+}
+
+.tier-s .board-header {
+  display: none;
+}
+
+.tier-s .metrics-section {
+  grid-template-rows: 80% 20%;
+  gap: 2px;
+}
+
+.tier-s .metric-col {
+  grid-template-rows: 28% 1fr;
+  border-top-width: 2px;
+  padding: 1px;
+}
+
+.tier-s .metric-name {
+  font-size: 1.9cqw;
+}
+
+.tier-s .metric-val {
+  font-size: 3cqw;
+  padding: 0 1px;
+}
+
+.tier-s .metric-unit {
+  font-size: 1.4cqw;
+}
