@@ -31,7 +31,6 @@ const logoStatus = document.getElementById("logoStatus");
 
 const devActions = document.getElementById("devActions");
 const btnSimulate = document.getElementById("btnSimulate");
-const btnReset = document.getElementById("btnReset");
 
 const toast = document.getElementById("toast");
 const toastText = document.getElementById("toastText");
@@ -508,12 +507,7 @@ function runSimTick() {
   markUpdatedNow();
 }
 
-function clearPreviewModeActive() {
-  document.querySelectorAll("[data-preview-mode]").forEach((b) => b.classList.remove("active"));
-}
-
 function toggleSimulation() {
-  clearPreviewModeActive();
   if (stopSimTimer) {
     stopSimTimer();
     stopSimTimer = null;
@@ -529,77 +523,7 @@ function toggleSimulation() {
   stopSimTimer = scheduleAlignedInterval(simIntervalSec, runSimTick);
 }
 
-document.querySelectorAll("[data-preview-mode]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    if (stopSimTimer) toggleSimulation();
-    clearPreviewModeActive();
-    btn.classList.add("active");
-    const mode = btn.dataset.previewMode;
-    const prevMetrics = { ...currentMetrics };
-    const next = {};
-    for (const p of PARAM_DEFS) {
-      if (mode === "normal") {
-        next[p.key] = ((p.min + p.max) / 2).toFixed(p.decimals);
-      } else if (mode === "warn") {
-        next[p.key] = p.warn.toFixed(p.decimals);
-      } else if (mode === "alert") {
-        next[p.key] = (p.limit * 1.08).toFixed(p.decimals);
-      }
-    }
-    currentMetrics = next;
-    syncPreview();
-    transport.updateMetrics(next);
-    markUpdatedNow();
-    showToast(`Đang thử trạng thái: ${btn.textContent}`, {
-      onUndo: () => {
-        clearPreviewModeActive();
-        currentMetrics = prevMetrics;
-        syncPreview();
-        transport.updateMetrics(prevMetrics);
-      },
-    });
-  });
-});
-
 btnSimulate.addEventListener("click", toggleSimulation);
-
-btnReset.addEventListener("click", () => {
-  if (stopSimTimer) toggleSimulation();
-  clearPreviewModeActive();
-  const prevStations = stations.map((s) => ({ ...s, metrics: { ...s.metrics } }));
-  const empty = {};
-  for (const p of PARAM_DEFS) empty[p.key] = null;
-
-  const emptyByStation = {};
-  for (const s of stations) {
-    s.metrics = { ...empty };
-    emptyByStation[s.id] = { ...empty };
-  }
-  currentMetrics = empty;
-  syncPreview();
-  if (typeof transport.updateAllMetrics === "function") {
-    transport.updateAllMetrics(emptyByStation);
-  } else {
-    transport.updateMetrics(empty);
-  }
-  lastUpdatedEl.textContent = "Chưa có dữ liệu";
-
-  showToast("Đã xóa toàn bộ số liệu", {
-    onUndo: () => {
-      const restoreByStation = {};
-      for (const s of prevStations) restoreByStation[s.id] = s.metrics;
-      stations = prevStations;
-      currentMetrics = { ...(restoreByStation[activeStationId] || empty) };
-      syncPreview();
-      if (typeof transport.updateAllMetrics === "function") {
-        transport.updateAllMetrics(restoreByStation);
-      } else {
-        transport.updateMetrics(currentMetrics);
-      }
-      markUpdatedNow();
-    },
-  });
-});
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !settingsBackdrop.hidden) {

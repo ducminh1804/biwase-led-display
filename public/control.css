@@ -420,23 +420,8 @@ body {
   gap: 8px;
 }
 
-.dev-row {
-  display: grid;
-  gap: 8px;
-}
-
-.dev-row-2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.dev-row-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.dev-row button {
+.dev-full-btn {
   width: 100%;
-  padding: 0 8px;
-  white-space: nowrap;
 }
 
 .dev-actions[hidden] {
