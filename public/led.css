@@ -257,12 +257,13 @@ body {
   font-weight: 700;
   font-size: 1.31cqw;
   letter-spacing: 0.03em;
-  border-bottom: 1px solid rgba(0, 200, 255, 0.28);
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-bottom: 4px solid #000000;
 }
 
 .metric-col.group-op .metric-name {
   color: #ffd166;
-  border-bottom-color: rgba(255, 184, 0, 0.28);
 }
 
 .metric-name sub {
