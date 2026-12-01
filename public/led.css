@@ -49,7 +49,7 @@ body {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-rows: 30% 70%;
+  grid-template-rows: minmax(0, 30fr) minmax(0, 70fr);
   background: #000000;
   padding: 10px 14px;
   gap: 10px;
@@ -205,7 +205,7 @@ body {
   /* Cột 1-7: SO2..PM | Cột 8-11: O2, FLOW (rộng), TEMP, P */
   --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
   display: grid;
-  grid-template-rows: 81% 19%;
+  grid-template-rows: minmax(0, 81fr) minmax(0, 19fr);
   height: 100%;
   background: #000000;
   gap: 6px;
@@ -227,7 +227,7 @@ body {
 .metric-col {
   background: transparent;
   display: grid;
-  grid-template-rows: 27% 1fr;
+  grid-template-rows: minmax(0, 27fr) minmax(0, 73fr);
   gap: 6px;
   min-width: 0;
   overflow: hidden;
