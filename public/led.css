@@ -131,7 +131,6 @@ body {
 }
 
 .header-station {
-  position: relative;
   height: 100%;
   background: #000000;
   border-left: 2px solid var(--grid-line);
@@ -140,25 +139,10 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6px 0.6cqw 4px;
+  padding: 4px 0.6cqw;
   gap: 3px;
   min-width: 0;
   overflow: hidden;
-}
-
-.station-progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: transparent;
-}
-
-.station-progress-fill {
-  width: 0%;
-  height: 100%;
-  background: var(--led-green);
 }
 
 .station-name {

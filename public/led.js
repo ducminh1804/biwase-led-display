@@ -2,7 +2,6 @@ const ledStage = document.getElementById("ledStage");
 const headerLogoImg = document.getElementById("headerLogoImg");
 const headerLogoText = document.getElementById("headerLogoText");
 const ledStationName = document.getElementById("ledStationName");
-const stationProgressFill = document.getElementById("stationProgressFill");
 const ledClock = document.getElementById("ledClock");
 const ledDate = document.getElementById("ledDate");
 
@@ -218,21 +217,6 @@ function applyLedState(state) {
   applyMetrics(state.metrics);
   requestAnimationFrame(fitAllText);
 }
-
-function updateStationProgress() {
-  if (stationProgressFill) {
-    const ms = Math.max(1, currentSwitchIntervalSec) * 1000;
-    const d = new Date();
-    const msInDay =
-      ((d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) * 1000) +
-      d.getMilliseconds();
-    const pct = ((msInDay % ms) / ms) * 100;
-    stationProgressFill.style.width = `${pct.toFixed(2)}%`;
-  }
-  requestAnimationFrame(updateStationProgress);
-}
-
-requestAnimationFrame(updateStationProgress);
 
 function updateClock() {
   if (!ledClock || !ledDate) return;
