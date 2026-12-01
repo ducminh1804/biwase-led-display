@@ -5,6 +5,7 @@ const {
   getActiveStation,
   stepStationRotation,
   updateActiveMetrics,
+  updateAllStationsMetrics,
   applyStationsEnabled,
   scheduleAlignedInterval,
 } = require("../shared/constants");
@@ -291,6 +292,16 @@ ipcMain.on("control:update-config", (_event, config) => {
 
 ipcMain.on("control:update-metrics", (_event, metrics) => {
   updateActiveMetrics(state, metrics);
+  if (ledWin && !ledWin.isDestroyed()) {
+    ledWin.webContents.send("led:metrics-update", state.metrics);
+  }
+  if (controlWin && !controlWin.isDestroyed()) {
+    controlWin.webContents.send("control:state-sync", getControlPayload());
+  }
+});
+
+ipcMain.on("control:update-all-metrics", (_event, metricsByStationId) => {
+  updateAllStationsMetrics(state, metricsByStationId);
   if (ledWin && !ledWin.isDestroyed()) {
     ledWin.webContents.send("led:metrics-update", state.metrics);
   }

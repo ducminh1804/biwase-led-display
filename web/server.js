@@ -6,6 +6,7 @@ const {
   getActiveStation,
   stepStationRotation,
   updateActiveMetrics,
+  updateAllStationsMetrics,
   applyStationsEnabled,
   scheduleAlignedInterval,
 } = require("../shared/constants");
@@ -181,6 +182,18 @@ const server = http.createServer(async (req, res) => {
     try {
       const metrics = await readJsonBody(req);
       updateActiveMetrics(state, metrics);
+      broadcast("metrics-update", state.metrics);
+      broadcast("state-update", getClientState());
+      return sendJson(res, 200, { ok: true });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (req.method === "POST" && urlPath === "/api/metrics-all") {
+    try {
+      const metricsByStationId = await readJsonBody(req);
+      updateAllStationsMetrics(state, metricsByStationId);
       broadcast("metrics-update", state.metrics);
       broadcast("state-update", getClientState());
       return sendJson(res, 200, { ok: true });

@@ -228,6 +228,19 @@
       emitMetrics(st.metrics);
     },
 
+    async updateAllMetrics(metricsByStationId) {
+      const m = await detectMode();
+      if (m === "server") {
+        postJson("/api/metrics-all", metricsByStationId);
+        return;
+      }
+      const st = loadStaticState();
+      C.updateAllStationsMetrics(st, metricsByStationId);
+      saveStaticState();
+      if (staticChannel) staticChannel.postMessage({ type: "metrics-update", payload: st.metrics });
+      emitMetrics(st.metrics);
+    },
+
     onControlSync(cb) {
       controlSyncListeners.push(cb);
       detectMode();

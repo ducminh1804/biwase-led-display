@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld("ledApp", {
   stopPresentation: () => ipcRenderer.send("control:stop-presentation"),
   updateConfig: (config) => ipcRenderer.send("control:update-config", config),
   updateMetrics: (metrics) => ipcRenderer.send("control:update-metrics", metrics),
+  updateAllMetrics: (metricsByStationId) => ipcRenderer.send("control:update-all-metrics", metricsByStationId),
   onControlSync: (cb) => ipcRenderer.on("control:state-sync", (_e, data) => cb(data)),
 
   // Dùng cho LED Output Window

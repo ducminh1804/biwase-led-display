@@ -65,6 +65,7 @@
       autoBrightness: false,
       logoDataUrl: "assets/biwase-logo.png",
       switchIntervalSec: 10,
+      simIntervalSec: 5,
       activeStationId: 1,
       stations,
       metrics: { ...stations[0].metrics },
@@ -105,6 +106,18 @@
     } else {
       state.metrics = { ...state.metrics, ...metricsPatch };
     }
+    state.lastUpdatedAt = Date.now();
+  }
+
+  function updateAllStationsMetrics(state, metricsByStationId) {
+    if (!metricsByStationId || typeof metricsByStationId !== "object") return;
+    for (const s of state.stations) {
+      if (metricsByStationId[s.id]) {
+        s.metrics = { ...s.metrics, ...metricsByStationId[s.id] };
+      }
+    }
+    const active = getActiveStation(state);
+    if (active) state.metrics = { ...active.metrics };
     state.lastUpdatedAt = Date.now();
   }
 
@@ -169,6 +182,7 @@
     getActiveStation,
     stepStationRotation,
     updateActiveMetrics,
+    updateAllStationsMetrics,
     applyStationsEnabled,
     scheduleAlignedInterval,
   };

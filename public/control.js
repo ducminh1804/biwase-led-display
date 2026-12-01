@@ -45,6 +45,7 @@ let stations = createDefaultStations();
 let activeStationId = 1;
 let stationLabel = "ỐNG KHÓI 5M";
 let switchIntervalSec = 10;
+let simIntervalSec = 5;
 let currentMetrics = {};
 let activeEditKey = null;
 let stopSimTimer = null;
@@ -189,6 +190,7 @@ function applyState(state) {
   if (typeof state.activeStationId === "number") activeStationId = state.activeStationId;
   if (state.stationLabel) stationLabel = state.stationLabel;
   if (typeof state.switchIntervalSec === "number") switchIntervalSec = state.switchIntervalSec;
+  if (typeof state.simIntervalSec === "number") simIntervalSec = state.simIntervalSec;
   currentMetrics = { ...state.metrics };
 
   const activeObj = stations.find((s) => s.id === activeStationId);
@@ -374,10 +376,6 @@ inputSwitchInterval.addEventListener("change", () => {
   switchIntervalSec = sec;
   inputSwitchInterval.value = sec;
   transport.updateConfig({ switchIntervalSec: sec });
-  if (stopSimTimer) {
-    stopSimTimer();
-    stopSimTimer = scheduleAlignedInterval(sec, runSimTick);
-  }
   showToast(`Chu kỳ: ${sec} giây`, {
     onUndo: () => {
       switchIntervalSec = prevSec;
@@ -433,14 +431,30 @@ btnClearLogo.addEventListener("click", () => {
 });
 
 // --- Công cụ kiểm thử (phím tắt Ctrl+Shift+D) ---
-function runSimTick() {
+function generateRandomMetrics() {
   const next = {};
   for (const p of PARAM_DEFS) {
     next[p.key] = (p.min + Math.random() * (p.max - p.min)).toFixed(p.decimals);
   }
-  currentMetrics = next;
+  return next;
+}
+
+function runSimTick() {
+  const byStation = {};
+  for (const s of stations) {
+    if (s.enabled) {
+      const m = generateRandomMetrics();
+      s.metrics = m;
+      byStation[s.id] = m;
+    }
+  }
+  currentMetrics = { ...(byStation[activeStationId] || generateRandomMetrics()) };
   syncPreview();
-  transport.updateMetrics(next);
+  if (typeof transport.updateAllMetrics === "function") {
+    transport.updateAllMetrics(byStation);
+  } else {
+    transport.updateMetrics(currentMetrics);
+  }
   markUpdatedNow();
 }
 
@@ -456,7 +470,8 @@ function toggleSimulation() {
   btnSimulate.textContent = "Dừng giả lập";
 
   runSimTick();
-  stopSimTimer = scheduleAlignedInterval(switchIntervalSec, runSimTick);
+  // Thời gian nhảy số ngầm mặc định 5 giây, độc lập với thời gian chuyển màn hình
+  stopSimTimer = scheduleAlignedInterval(simIntervalSec, runSimTick);
 }
 
 document.querySelectorAll("[data-preview-mode]").forEach((btn) => {
@@ -492,20 +507,36 @@ btnSimulate.addEventListener("click", toggleSimulation);
 
 btnReset.addEventListener("click", () => {
   if (stopSimTimer) toggleSimulation();
-  const prevMetrics = { ...currentMetrics };
+  const prevStations = stations.map((s) => ({ ...s, metrics: { ...s.metrics } }));
   const empty = {};
   for (const p of PARAM_DEFS) empty[p.key] = null;
 
+  const emptyByStation = {};
+  for (const s of stations) {
+    s.metrics = { ...empty };
+    emptyByStation[s.id] = { ...empty };
+  }
   currentMetrics = empty;
   syncPreview();
-  transport.updateMetrics(empty);
+  if (typeof transport.updateAllMetrics === "function") {
+    transport.updateAllMetrics(emptyByStation);
+  } else {
+    transport.updateMetrics(empty);
+  }
   lastUpdatedEl.textContent = "Chưa có dữ liệu";
 
   showToast("Đã xóa toàn bộ số liệu", {
     onUndo: () => {
-      currentMetrics = prevMetrics;
+      const restoreByStation = {};
+      for (const s of prevStations) restoreByStation[s.id] = s.metrics;
+      stations = prevStations;
+      currentMetrics = { ...(restoreByStation[activeStationId] || empty) };
       syncPreview();
-      transport.updateMetrics(prevMetrics);
+      if (typeof transport.updateAllMetrics === "function") {
+        transport.updateAllMetrics(restoreByStation);
+      } else {
+        transport.updateMetrics(currentMetrics);
+      }
       markUpdatedNow();
     },
   });
