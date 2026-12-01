@@ -184,14 +184,21 @@ function renderStationsGrid() {
   }
 }
 
+// Thứ tự hiển thị khớp với bảng LED: 7 chất ô nhiễm (4 + 3) + 4 thông số vận hành (4)
+const CHIP_ORDER = ["so2", "co", "no", "no2", "nox", "hcl", "pm", "o2", "flow", "temp", "p"];
+const SPAN_4_KEYS = new Set(["nox", "hcl", "pm"]);
+
 function renderParamsGrid() {
   if (!paramsGrid) return;
   paramsGrid.innerHTML = "";
-  for (const p of PARAM_DEFS) {
+  const defMap = new Map(PARAM_DEFS.map((p) => [p.key, p]));
+  for (const key of CHIP_ORDER) {
+    const p = defMap.get(key);
+    if (!p) continue;
     const isVisible = visibleParams[p.key] !== false;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `param-chip${isVisible ? " active" : ""}`;
+    btn.className = `param-chip${SPAN_4_KEYS.has(p.key) ? " span-4" : ""}${isVisible ? " active" : ""}`;
     btn.textContent = p.label;
     btn.title = isVisible ? `Đang hiện ${p.label} — bấm để ẩn` : `Đang ẩn ${p.label} — bấm để hiện`;
     btn.addEventListener("click", () => {
