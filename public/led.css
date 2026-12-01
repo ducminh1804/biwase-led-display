@@ -57,15 +57,16 @@ body {
 
 .board-header {
   display: grid;
-  grid-template-columns: 3.7cqw minmax(0, 1fr) 23.5%;
+  grid-template-columns: 8.4% minmax(0, 1fr) 23.5%;
   align-items: center;
   background: #000000;
-  gap: 16px;
+  gap: 6px;
 }
 
 .header-logo {
   width: 3.7cqw;
   height: 3.7cqw;
+  justify-self: center;
   align-self: center;
   background: #000000;
   color: #b8c7d9;
