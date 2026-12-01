@@ -127,15 +127,15 @@ function applyLogo(logoDataUrl) {
 }
 
 const COL_WEIGHTS = {
-  so2: 0.92,
-  co: 0.92,
-  no: 0.92,
-  no2: 0.92,
-  nox: 0.92,
-  hcl: 0.92,
-  pm: 0.92,
+  so2: 0.9,
+  co: 0.9,
+  no: 0.9,
+  no2: 0.9,
+  nox: 0.9,
+  hcl: 0.9,
+  pm: 0.9,
   o2: 0.85,
-  flow: 1.45,
+  flow: 1.65,
   temp: 0.95,
   p: 0.95,
 };
@@ -181,7 +181,7 @@ function applyVisibleParams(visibleParams) {
     unitGroup.classList.toggle("hidden-col", visiblePollutants === 0);
     if (visiblePollutants > 0) {
       unitGroup.style.gridColumn = `1 / span ${visiblePollutants}`;
-      unitGroup.style.marginRight = hasVisibleOp ? "6px" : "0";
+      unitGroup.style.marginRight = hasVisibleOp ? "18px" : "0";
     }
   }
 

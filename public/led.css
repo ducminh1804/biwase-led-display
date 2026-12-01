@@ -49,23 +49,24 @@ body {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-rows: 34% 66%;
+  grid-template-rows: 30% 70%;
   background: #000000;
-  padding: 4px 6px;
-  gap: 5px;
+  padding: 10px 14px;
+  gap: 10px;
 }
 
 .board-header {
   display: grid;
-  grid-template-columns: 4.7cqw minmax(0, 1fr) 23%;
+  grid-template-columns: 3.7cqw minmax(0, 1fr) 23.5%;
   align-items: center;
   background: #000000;
-  gap: 12px;
+  gap: 16px;
 }
 
 .header-logo {
-  width: 4.7cqw;
-  height: 4.7cqw;
+  width: 3.7cqw;
+  height: 3.7cqw;
+  align-self: center;
   background: #000000;
   color: #b8c7d9;
   border-radius: 50%;
@@ -97,8 +98,9 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  line-height: 1.2;
-  padding: 0 0.4cqw;
+  line-height: 1.35;
+  gap: 2px;
+  padding: 0 0.5cqw;
   min-width: 0;
   overflow: hidden;
 }
@@ -111,25 +113,25 @@ body {
   overflow: hidden;
 }
 
-/* Thứ bậc rõ ràng (quy đổi chuẩn theo tỉ lệ bảng 6720×960): Dòng 1,2 = 58 | Dòng 3 = 94 */
+/* Thứ bậc rõ ràng: Dòng 1,2 rõ nét hơn, dòng 3 là điểm neo chính */
 .title-line-1 {
-  color: #b8c7d9;
+  color: #cbd5e1;
   font-weight: 600;
-  font-size: 0.86cqw;
+  font-size: 0.94cqw;
   letter-spacing: 0.03em;
 }
 
 .title-line-2 {
-  color: #00c8ff;
+  color: #67e8f9;
   font-weight: 600;
-  font-size: 0.86cqw;
+  font-size: 0.94cqw;
   letter-spacing: 0.03em;
 }
 
 .title-line-3 {
   color: #ffffff;
   font-weight: 700;
-  font-size: 1.40cqw;
+  font-size: 1.38cqw;
   letter-spacing: 0.04em;
   margin-top: 2px;
 }
@@ -198,12 +200,12 @@ body {
    ========================================================= */
 .metrics-section {
   /* Cột 1-7: SO2..PM (mg/Nm3) | Cột 8-11: O2, FLOW (rộng), TEMP, P */
-  --col-tracks: 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.92fr 0.85fr 1.45fr 0.95fr 0.95fr;
+  --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
   display: grid;
   grid-template-rows: 81% 19%;
   height: 100%;
   background: #000000;
-  gap: 3px;
+  gap: 4px;
 }
 
 .metrics-grid {
@@ -211,7 +213,7 @@ body {
   grid-template-columns: var(--col-tracks);
   height: 100%;
   background: #000000;
-  gap: 4px;
+  gap: 6px;
 }
 
 .metric-col.hidden-col,
@@ -224,15 +226,15 @@ body {
   border-radius: 3px;
   border-top: 3px solid #00c8ff;
   display: grid;
-  grid-template-rows: 26% 1fr;
-  padding: 2px 3px 4px;
+  grid-template-rows: 27% 1fr;
+  padding: 4px 8px 6px;
   min-width: 0;
   overflow: hidden;
 }
 
-/* Khoảng tách rộng hơn giữa Nhóm Ô nhiễm và Nhóm Vận hành */
+/* Khoảng tách rộng hơn giữa Nhóm Ô nhiễm và Nhóm Vận hành (22px vs 6px trong nhóm) */
 .metric-col.group-last {
-  margin-right: 6px;
+  margin-right: 18px;
 }
 
 .metric-col.group-op {
@@ -341,43 +343,48 @@ body.embedded-preview .metric-col:hover {
   grid-template-columns: var(--col-tracks);
   height: 100%;
   background: #000000;
-  gap: 4px;
+  gap: 6px;
 }
 
 .metric-unit {
   background: #000000;
-  color: #b8c7d9;
+  color: #cbd5e1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: 3px;
   font-weight: 700;
   font-size: 1.22cqw;
 }
 
+.unit-op {
+  border-top: 2px solid #334155;
+}
+
 .unit-group {
   grid-column: 1 / span 7;
-  margin-right: 6px;
+  margin-right: 18px;
   font-size: 1.22cqw;
-  color: #00c8ff;
+  color: #38bdf8;
   gap: 0.65cqw;
-  padding: 0 0.4cqw;
+  padding: 2px 0.4cqw 0;
 }
 
 .unit-group::before,
 .unit-group::after {
   content: "";
   flex: 1;
-  height: 7px;
-  border-bottom: 2px solid #1e4b66;
-  transform: translateY(-3px);
+  height: 8px;
+  border-bottom: 2px solid #2b7a9e;
+  transform: translateY(2px);
 }
 
 .unit-group::before {
-  border-left: 2px solid #1e4b66;
+  border-left: 2px solid #2b7a9e;
 }
 
 .unit-group::after {
-  border-right: 2px solid #1e4b66;
+  border-right: 2px solid #2b7a9e;
 }
 
 .metric-unit sup {
