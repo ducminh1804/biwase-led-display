@@ -148,8 +148,8 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 3px 0.6cqw;
-  gap: 4px;
+  padding: calc(0.35cqw + 3px) 0.6cqw 0.25cqw;
+  gap: 2px;
   min-width: 0;
   overflow: hidden;
 }
