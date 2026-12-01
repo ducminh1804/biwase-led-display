@@ -142,46 +142,16 @@ const COL_WEIGHTS = {
 
 function applyVisibleParams(visibleParams) {
   const metricsSection = document.querySelector(".metrics-section");
-  const unitGroup = document.getElementById("unitGroupPollutant");
   const cols = Array.from(document.querySelectorAll(".metric-col[data-col]"));
   if (!metricsSection || cols.length === 0) return;
 
   const visibleWeights = [];
-  let visiblePollutants = 0;
-  let lastVisiblePollutant = null;
-  let hasVisibleOp = false;
-
   for (const col of cols) {
     const key = col.dataset.col;
     const isVisible = !visibleParams || visibleParams[key] !== false;
     col.classList.toggle("hidden-col", !isVisible);
-    col.classList.remove("group-last");
-
     if (isVisible) {
       visibleWeights.push(`${COL_WEIGHTS[key] || 1}fr`);
-      if (col.classList.contains("group-pollutant")) {
-        visiblePollutants++;
-        lastVisiblePollutant = col;
-      } else {
-        hasVisibleOp = true;
-      }
-    }
-
-    const unitEl = document.querySelector(`[data-unit-col="${key}"]`);
-    if (unitEl) {
-      unitEl.classList.toggle("hidden-col", !isVisible);
-    }
-  }
-
-  if (lastVisiblePollutant && hasVisibleOp) {
-    lastVisiblePollutant.classList.add("group-last");
-  }
-
-  if (unitGroup) {
-    unitGroup.classList.toggle("hidden-col", visiblePollutants === 0);
-    if (visiblePollutants > 0) {
-      unitGroup.style.gridColumn = `1 / span ${visiblePollutants}`;
-      unitGroup.style.marginRight = "0";
     }
   }
 

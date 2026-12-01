@@ -202,13 +202,10 @@ body {
    HAI NHÓM KÊNH: Ô nhiễm (1-7, Cyan) & Vận hành (8-11, Amber/White)
    ========================================================= */
 .metrics-section {
-  /* Cột 1-7: SO2..PM (mg/Nm3) | Cột 8-11: O2, FLOW (rộng), TEMP, P */
+  /* Cột 1-7: SO2..PM | Cột 8-11: O2, FLOW (rộng), TEMP, P */
   --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
-  display: grid;
-  grid-template-rows: 84% 16%;
   height: 100%;
   background: #000000;
-  gap: 4px;
 }
 
 .metrics-grid {
@@ -219,8 +216,7 @@ body {
   gap: 6px;
 }
 
-.metric-col.hidden-col,
-.metric-unit.hidden-col {
+.metric-col.hidden-col {
   display: none;
 }
 
@@ -229,7 +225,7 @@ body {
   border-radius: 3px;
   border-top: 3px solid #00c8ff;
   display: grid;
-  grid-template-rows: 27% 1fr;
+  grid-template-rows: 22% 1fr 18%;
   padding: 4px 8px 6px;
   min-width: 0;
   overflow: hidden;
@@ -333,55 +329,14 @@ body.embedded-preview .metric-col:hover {
   background: #0c1c36;
 }
 
-/* =========================================================
-   HÀNG ĐƠN VỊ CÓ DẤU NGOẶC NHÓM THẲNG HÀNG
-   ========================================================= */
-.units-row {
-  display: grid;
-  grid-template-columns: var(--col-tracks);
-  height: 100%;
-  background: #000000;
-  gap: 6px;
-}
-
+/* Đơn vị nằm gọn bên trong đáy mỗi ô */
 .metric-unit {
-  background: #000000;
-  color: #cbd5e1;
+  color: #94a3b8;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 2px;
   font-weight: 700;
-  font-size: 1.22cqw;
-}
-
-.unit-op {
-  border-top: 2px solid #334155;
-}
-
-.unit-group {
-  grid-column: 1 / span 7;
-  font-size: 1.22cqw;
-  color: #38bdf8;
-  gap: 0.65cqw;
-  padding: 2px 0.4cqw 0;
-}
-
-.unit-group::before,
-.unit-group::after {
-  content: "";
-  flex: 1;
-  height: 8px;
-  border-bottom: 2px solid #2b7a9e;
-  transform: translateY(2px);
-}
-
-.unit-group::before {
-  border-left: 2px solid #2b7a9e;
-}
-
-.unit-group::after {
-  border-right: 2px solid #2b7a9e;
+  font-size: 1.05cqw;
 }
 
 .metric-unit sup {
