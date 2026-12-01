@@ -13,7 +13,6 @@ body {
   height: 100%;
   background: #000000;
   overflow: hidden;
-  /* Bahnschrift (DIN-inspired trên Windows) cho chữ số hẹp, cao, hiện đại và phân biệt rõ HCl */
   font-family: "Bahnschrift", "DIN Condensed", "Barlow Condensed", "Segoe UI", Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
@@ -43,16 +42,17 @@ body {
 }
 
 /* =========================================================
-   DASHBOARD LED HIỆN ĐẠI (Sân bay / Tesla style trên nền đen)
+   BẢNG LED LƯỚI XANH LỤC TRÊN NỀN ĐEN THUẦN
    ========================================================= */
 .board {
+  --grid-line: #00cc52;
+  --led-green: #00ff66;
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-rows: minmax(0, 30fr) minmax(0, 70fr);
+  grid-template-rows: minmax(0, 32fr) minmax(0, 68fr);
   background: #000000;
-  padding: 10px 14px;
-  gap: 10px;
+  border: 2px solid var(--grid-line);
 }
 
 .board-header {
@@ -60,7 +60,7 @@ body {
   grid-template-columns: 8.4% minmax(0, 1fr) 23.5%;
   align-items: stretch;
   background: #000000;
-  gap: 6px;
+  border-bottom: 2px solid var(--grid-line);
 }
 
 .header-logo {
@@ -69,7 +69,7 @@ body {
   justify-self: center;
   align-self: center;
   background: #000000;
-  color: #b8c7d9;
+  color: var(--led-green);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -100,7 +100,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
   gap: 2px;
   padding: 0 0.5cqw;
   min-width: 0;
@@ -113,43 +113,35 @@ body {
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
+  color: var(--led-green);
 }
 
-/* Thứ bậc rõ ràng: Dòng 1,2 rõ nét hơn, dòng 3 là điểm neo chính */
-.title-line-1 {
-  color: #cbd5e1;
-  font-weight: 600;
-  font-size: 0.94cqw;
-  letter-spacing: 0.03em;
-}
-
+.title-line-1,
 .title-line-2 {
-  color: #67e8f9;
   font-weight: 600;
-  font-size: 0.94cqw;
+  font-size: 0.92cqw;
   letter-spacing: 0.03em;
 }
 
 .title-line-3 {
-  color: #ffffff;
   font-weight: 700;
   font-size: 1.38cqw;
   letter-spacing: 0.04em;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .header-station {
   position: relative;
   height: 100%;
   background: #000000;
-  border-radius: 3px;
+  border-left: 2px solid var(--grid-line);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: calc(0.35cqw + 3px) 0.6cqw 0.25cqw;
-  gap: 2px;
+  padding: 6px 0.6cqw 4px;
+  gap: 3px;
   min-width: 0;
   overflow: hidden;
 }
@@ -159,18 +151,18 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: #142238;
+  height: 2px;
+  background: transparent;
 }
 
 .station-progress-fill {
   width: 0%;
   height: 100%;
-  background: #ffb800;
+  background: var(--led-green);
 }
 
 .station-name {
-  color: #ffb800;
+  color: var(--led-green);
   font-weight: 700;
   font-size: 1.16cqw;
   letter-spacing: 0.04em;
@@ -186,29 +178,27 @@ body {
 }
 
 .station-clock {
-  color: #ffffff;
+  color: var(--led-green);
   font-weight: 700;
   font-size: 1.79cqw;
   letter-spacing: 0.04em;
 }
 
 .station-date {
-  color: #b8c7d9;
+  color: var(--led-green);
   font-weight: 700;
   font-size: 1.16cqw;
 }
 
 /* =========================================================
-   HAI NHÓM KÊNH: Ô nhiễm (1-7, Cyan) & Vận hành (8-11, Amber/White)
+   LƯỚI 11 CHỈ SỐ (VIỀN XANH LIỀN MẠCH)
    ========================================================= */
 .metrics-section {
-  /* Cột 1-7: SO2..PM | Cột 8-11: O2, FLOW (rộng), TEMP, P */
   --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
   display: grid;
   grid-template-rows: minmax(0, 81fr) minmax(0, 19fr);
   height: 100%;
   background: #000000;
-  gap: 6px;
 }
 
 .metrics-grid {
@@ -216,7 +206,6 @@ body {
   grid-template-columns: var(--col-tracks);
   height: 100%;
   background: #000000;
-  gap: 6px;
 }
 
 .metric-col.hidden-col,
@@ -225,47 +214,29 @@ body {
 }
 
 .metric-col {
-  background: transparent;
+  background: #000000;
+  border-right: 2px solid var(--grid-line);
   display: grid;
-  grid-template-rows: minmax(0, 27fr) minmax(0, 73fr);
-  gap: 6px;
+  grid-template-rows: minmax(0, 28fr) minmax(0, 72fr);
   min-width: 0;
   overflow: hidden;
 }
 
-.metric-col.group-op .metric-name {
-  border-top-color: #ffb800;
-}
-
-/* Khi có cảnh báo / vượt ngưỡng thì thanh màu trên đầu ô đổi theo mức độ */
-.metric-col.state-warn .metric-name {
-  border-top-color: #ffb800;
-}
-
-.metric-col.state-alert .metric-name {
-  border-top-color: #ff3b30;
-}
-
-.metric-col.state-alert .metric-val {
-  box-shadow: inset 0 0 0 2px #ff3b30;
+.metric-col:last-child {
+  border-right: none;
 }
 
 .metric-name {
-  background: #06101f;
-  border-radius: 3px;
-  border-top: 3px solid #00c8ff;
-  color: #00c8ff;
+  background: #000000;
+  color: var(--led-green);
+  border-bottom: 2px solid var(--grid-line);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 1.31cqw;
   letter-spacing: 0.03em;
-  padding: 2px 8px 0;
-}
-
-.metric-col.group-op .metric-name {
-  color: #ffd166;
+  padding: 0 6px;
 }
 
 .metric-name sub {
@@ -276,9 +247,8 @@ body {
 }
 
 .metric-val {
-  background: #06101f;
-  border-radius: 3px;
-  color: #00ff88;
+  background: #000000;
+  color: var(--led-green);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,6 +287,10 @@ body {
   margin-left: 0.16em;
 }
 
+.metric-col.state-alert .metric-val {
+  box-shadow: inset 0 0 0 2px #ff3b30;
+}
+
 @keyframes led-alert-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
@@ -327,45 +301,43 @@ body {
   50% { opacity: 0.35; }
 }
 
-body.embedded-preview .metric-col.hidden-col,
-.metric-unit.hidden-col {
-  display: none;
-}
-
-.metric-col {
+body.embedded-preview .metric-col {
   cursor: pointer !important;
 }
 
-body.embedded-preview .metric-col:hover {
-  background: #0c1c36;
+body.embedded-preview .metric-col:hover .metric-val {
+  background: #07190e;
 }
 
 /* =========================================================
-   HÀNG ĐƠN VỊ ĐỒNG BỘ DẠNG THẺ KHỚP CỘT PHÍA TRÊN
+   HÀNG ĐƠN VỊ (VIỀN XANH LIỀN MẠCH THẲNG CỘT)
    ========================================================= */
 .units-row {
   display: grid;
   grid-template-columns: var(--col-tracks);
   height: 100%;
   background: #000000;
-  gap: 6px;
+  border-top: 2px solid var(--grid-line);
 }
 
 .metric-unit {
-  background: #06101f;
-  border-radius: 3px;
-  color: #cbd5e1;
+  background: #000000;
+  color: var(--led-green);
+  border-right: 2px solid var(--grid-line);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 1.15cqw;
-  padding: 0 8px;
+  padding: 0 6px;
+}
+
+.metric-unit:last-child {
+  border-right: none;
 }
 
 .unit-group {
   grid-column: 1 / span 7;
-  color: #38bdf8;
 }
 
 .metric-unit sup {
@@ -381,9 +353,7 @@ body.embedded-preview .metric-col:hover {
 
 /* tier-m (P4 / P5 / P6, cao 160–299px): tiêu đề rút gọn còn 1 dòng */
 .tier-m .board {
-  grid-template-rows: 28% 72%;
-  padding: 2px 4px;
-  gap: 3px;
+  grid-template-rows: minmax(0, 28fr) minmax(0, 72fr);
 }
 
 .tier-m .title-line-1,
@@ -407,7 +377,7 @@ body.embedded-preview .metric-col:hover {
 /* tier-s (P8 / P10, cao < 160px): bỏ tiêu đề, dồn toàn bộ chỗ cho số liệu */
 .tier-s .board {
   grid-template-rows: 100%;
-  padding: 2px;
+  border-width: 1px;
 }
 
 .tier-s .board-header {
@@ -415,28 +385,26 @@ body.embedded-preview .metric-col:hover {
 }
 
 .tier-s .metrics-section {
-  grid-template-rows: 80% 20%;
-  gap: 2px;
+  grid-template-rows: minmax(0, 80fr) minmax(0, 20fr);
 }
 
-.tier-s .metric-col.hidden-col,
-.metric-unit.hidden-col {
-  display: none;
-}
-
-.metric-col {
-  grid-template-rows: 28% 1fr;
-  border-top-width: 2px;
-  padding: 1px;
+.tier-s .metric-col,
+.tier-s .metric-unit {
+  border-right-width: 1px;
 }
 
 .tier-s .metric-name {
   font-size: 1.9cqw;
+  border-bottom-width: 1px;
 }
 
 .tier-s .metric-val {
   font-size: 3cqw;
-  padding: 0 1px;
+  padding: 0 2px;
+}
+
+.tier-s .units-row {
+  border-top-width: 1px;
 }
 
 .tier-s .metric-unit {
