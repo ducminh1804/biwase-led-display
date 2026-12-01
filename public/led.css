@@ -202,7 +202,7 @@ body {
   /* Cột 1-7: SO2..PM (mg/Nm3) | Cột 8-11: O2, FLOW (rộng), TEMP, P */
   --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
   display: grid;
-  grid-template-rows: 81% 19%;
+  grid-template-rows: 84% 16%;
   height: 100%;
   background: #000000;
   gap: 4px;
@@ -345,9 +345,9 @@ body.embedded-preview .metric-col:hover {
   background: #000000;
   color: #cbd5e1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 3px;
+  padding-top: 2px;
   font-weight: 700;
   font-size: 1.22cqw;
 }
@@ -385,7 +385,7 @@ body.embedded-preview .metric-col:hover {
   font-size: 0.72em;
   line-height: 0;
   position: relative;
-  top: -0.32em;
+  top: -0.24em;
 }
 
 /* =========================================================
