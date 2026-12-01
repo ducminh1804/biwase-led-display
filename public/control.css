@@ -131,13 +131,6 @@ body {
   display: block;
 }
 
-.stage-hint {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
 /* Ô nhập trực tiếp trên cột của Preview */
 .inline-editor {
   position: absolute;

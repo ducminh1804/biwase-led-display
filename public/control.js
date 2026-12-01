@@ -96,7 +96,7 @@ function markUpdatedNow() {
 
 function layoutPreview() {
   const availW = Math.max(240, stageArea.clientWidth);
-  const availH = Math.max(120, stageArea.clientHeight - 36);
+  const availH = Math.max(120, stageArea.clientHeight);
   previewScale = Math.min(availW / stageW, availH / stageH);
 
   stageBox.style.width = `${Math.round(stageW * previewScale)}px`;
