@@ -208,6 +208,7 @@
       }
       if (config.stationsEnabled) {
         C.applyStationsEnabled(st, config.stationsEnabled);
+        restartStaticRotation();
       }
       if (config.visibleParams) {
         C.applyVisibleParams(st, config.visibleParams);

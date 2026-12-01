@@ -174,9 +174,20 @@ function renderStationsGrid() {
         return;
       }
       s.enabled = nextEnabled;
+      const firstEnabled = stations.find((st) => st.enabled) || stations[0];
+      if (firstEnabled) {
+        activeStationId = firstEnabled.id;
+        stationLabel = firstEnabled.label;
+        activeStationPill.textContent = `Trạm ${firstEnabled.code}`;
+        currentMetrics = { ...firstEnabled.metrics };
+      }
       const enabledMap = { [s.id]: nextEnabled };
       renderStationsGrid();
+      syncPreview();
       transport.updateConfig({ stationsEnabled: enabledMap });
+      if (stopSimTimer) {
+        runSimTick();
+      }
       showToast(`${nextEnabled ? "Đã bật" : "Đã tắt"} trạm ${s.code}`);
     });
     stationsGrid.appendChild(row);

@@ -163,6 +163,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (config.stationsEnabled) {
         applyStationsEnabled(state, config.stationsEnabled);
+        restartRotationTimer();
       }
       if (config.visibleParams) {
         applyVisibleParams(state, config.visibleParams);

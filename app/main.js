@@ -280,6 +280,7 @@ ipcMain.on("control:update-config", (_event, config) => {
   }
   if (config.stationsEnabled) {
     applyStationsEnabled(state, config.stationsEnabled);
+    restartRotationTimer();
   }
   if (config.visibleParams) {
     applyVisibleParams(state, config.visibleParams);

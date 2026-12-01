@@ -158,9 +158,11 @@
     if (enabledCount === 0 && state.stations[0]) {
       state.stations[0].enabled = true;
     }
-    const active = getActiveStation(state);
-    state.activeStationId = active.id;
-    state.metrics = { ...active.metrics };
+    // Khi thay đổi danh sách trạm, reset về trạm đầu tiên đang bật
+    const enabled = getEnabledStations(state);
+    const first = enabled[0];
+    state.activeStationId = first.id;
+    state.metrics = { ...first.metrics };
   }
 
   /**
