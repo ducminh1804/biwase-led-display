@@ -7,6 +7,7 @@ const {
   updateActiveMetrics,
   updateAllStationsMetrics,
   applyStationsEnabled,
+  applyVisibleParams,
   scheduleAlignedInterval,
 } = require("../shared/constants");
 
@@ -178,6 +179,7 @@ function syncLedWindowState() {
     logoDataUrl: state.logoDataUrl,
     stationLabel: activeStation ? activeStation.label : "ỐNG KHÓI 12M",
     switchIntervalSec: state.switchIntervalSec,
+    visibleParams: state.visibleParams,
     metrics: state.metrics,
   });
 
@@ -278,6 +280,9 @@ ipcMain.on("control:update-config", (_event, config) => {
   }
   if (config.stationsEnabled) {
     applyStationsEnabled(state, config.stationsEnabled);
+  }
+  if (config.visibleParams) {
+    applyVisibleParams(state, config.visibleParams);
   }
   if (typeof config.activeStationId === "number") {
     const found = state.stations.find((s) => s.id === config.activeStationId && s.enabled);

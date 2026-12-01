@@ -8,6 +8,7 @@ const {
   updateActiveMetrics,
   updateAllStationsMetrics,
   applyStationsEnabled,
+  applyVisibleParams,
   scheduleAlignedInterval,
 } = require("../shared/constants");
 
@@ -162,6 +163,9 @@ const server = http.createServer(async (req, res) => {
       }
       if (config.stationsEnabled) {
         applyStationsEnabled(state, config.stationsEnabled);
+      }
+      if (config.visibleParams) {
+        applyVisibleParams(state, config.visibleParams);
       }
       if (typeof config.activeStationId === "number") {
         const found = state.stations.find((s) => s.id === config.activeStationId && s.enabled);

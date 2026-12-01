@@ -1,4 +1,4 @@
-const { MODULE_PRESETS, PARAM_DEFS, createDefaultStations, scheduleAlignedInterval } =
+const { MODULE_PRESETS, PARAM_DEFS, createDefaultStations, createDefaultVisibleParams, scheduleAlignedInterval } =
   window.BIWASE_CONSTANTS;
 const transport = window.ledTransport;
 
@@ -21,6 +21,7 @@ const customSizeRow = document.getElementById("customSizeRow");
 const inputWidth = document.getElementById("inputWidth");
 const inputHeight = document.getElementById("inputHeight");
 const stationsGrid = document.getElementById("stationsGrid");
+const paramsGrid = document.getElementById("paramsGrid");
 const inputSwitchInterval = document.getElementById("inputSwitchInterval");
 const intervalFieldLabel = document.getElementById("intervalFieldLabel");
 const inputLogoFile = document.getElementById("inputLogoFile");
@@ -42,6 +43,7 @@ let stageH = 384;
 let previewScale = 1;
 let logoDataUrl = null;
 let stations = createDefaultStations();
+let visibleParams = createDefaultVisibleParams();
 let activeStationId = 1;
 let stationLabel = "ỐNG KHÓI 5M";
 let switchIntervalSec = 10;
@@ -117,6 +119,7 @@ function syncPreview() {
           logoDataUrl,
           stationLabel,
           switchIntervalSec,
+          visibleParams,
           metrics: currentMetrics,
         },
       },
@@ -181,12 +184,40 @@ function renderStationsGrid() {
   }
 }
 
+function renderParamsGrid() {
+  if (!paramsGrid) return;
+  paramsGrid.innerHTML = "";
+  for (const p of PARAM_DEFS) {
+    const isVisible = visibleParams[p.key] !== false;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `param-chip${isVisible ? " active" : ""}`;
+    btn.textContent = p.label;
+    btn.title = isVisible ? `Đang hiện ${p.label} — bấm để ẩn` : `Đang ẩn ${p.label} — bấm để hiện`;
+    btn.addEventListener("click", () => {
+      const next = !isVisible;
+      const otherVisible = PARAM_DEFS.some((other) => other.key !== p.key && visibleParams[other.key] !== false);
+      if (!next && !otherVisible) {
+        showToast("Cần hiển thị ít nhất 1 chỉ số", { isError: true });
+        return;
+      }
+      visibleParams[p.key] = next;
+      renderParamsGrid();
+      syncPreview();
+      transport.updateConfig({ visibleParams: { [p.key]: next } });
+      showToast(`${next ? "Đã hiện" : "Đã ẩn"} ${p.label}`);
+    });
+    paramsGrid.appendChild(btn);
+  }
+}
+
 function applyState(state) {
   isPresenting = Boolean(state.isPresenting);
   stageW = state.stageWidth || 2688;
   stageH = state.stageHeight || 384;
   logoDataUrl = state.logoDataUrl || null;
   if (Array.isArray(state.stations) && state.stations.length > 0) stations = state.stations;
+  if (state.visibleParams && typeof state.visibleParams === "object") visibleParams = { ...state.visibleParams };
   if (typeof state.activeStationId === "number") activeStationId = state.activeStationId;
   if (state.stationLabel) stationLabel = state.stationLabel;
   if (typeof state.switchIntervalSec === "number") switchIntervalSec = state.switchIntervalSec;
@@ -199,6 +230,7 @@ function applyState(state) {
 
   renderPresentationStatus();
   renderStationsGrid();
+  renderParamsGrid();
 
   inputWidth.value = stageW;
   inputHeight.value = stageH;
@@ -556,5 +588,6 @@ new ResizeObserver(layoutPreview).observe(stageArea);
 
 buildPresetOptions();
 renderStationsGrid();
+renderParamsGrid();
 transport.getInitState().then(applyState);
 transport.onControlSync(applyState);

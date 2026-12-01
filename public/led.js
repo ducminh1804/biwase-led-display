@@ -48,8 +48,8 @@ function fitAllText() {
     });
   }
 
-  // Đồng nhất cỡ chữ cho toàn bộ hàng số liệu (tính theo ô dài nhất như FLOW)
-  const valEls = Array.from(document.querySelectorAll(".metric-val"));
+  // Đồng nhất cỡ chữ cho toàn bộ hàng số liệu đang hiển thị (tính theo ô dài nhất như FLOW)
+  const valEls = Array.from(document.querySelectorAll(".metric-col:not(.hidden-col) .metric-val"));
   let uniformSize = Infinity;
   for (const el of valEls) {
     const size = measureFitSize(el);
@@ -126,6 +126,70 @@ function applyLogo(logoDataUrl) {
   }
 }
 
+const COL_WEIGHTS = {
+  so2: 0.92,
+  co: 0.92,
+  no: 0.92,
+  no2: 0.92,
+  nox: 0.92,
+  hcl: 0.92,
+  pm: 0.92,
+  o2: 0.85,
+  flow: 1.45,
+  temp: 0.95,
+  p: 0.95,
+};
+
+function applyVisibleParams(visibleParams) {
+  const metricsSection = document.querySelector(".metrics-section");
+  const unitGroup = document.getElementById("unitGroupPollutant");
+  const cols = Array.from(document.querySelectorAll(".metric-col[data-col]"));
+  if (!metricsSection || cols.length === 0) return;
+
+  const visibleWeights = [];
+  let visiblePollutants = 0;
+  let lastVisiblePollutant = null;
+  let hasVisibleOp = false;
+
+  for (const col of cols) {
+    const key = col.dataset.col;
+    const isVisible = !visibleParams || visibleParams[key] !== false;
+    col.classList.toggle("hidden-col", !isVisible);
+    col.classList.remove("group-last");
+
+    if (isVisible) {
+      visibleWeights.push(`${COL_WEIGHTS[key] || 1}fr`);
+      if (col.classList.contains("group-pollutant")) {
+        visiblePollutants++;
+        lastVisiblePollutant = col;
+      } else {
+        hasVisibleOp = true;
+      }
+    }
+
+    const unitEl = document.querySelector(`[data-unit-col="${key}"]`);
+    if (unitEl) {
+      unitEl.classList.toggle("hidden-col", !isVisible);
+    }
+  }
+
+  if (lastVisiblePollutant && hasVisibleOp) {
+    lastVisiblePollutant.classList.add("group-last");
+  }
+
+  if (unitGroup) {
+    unitGroup.classList.toggle("hidden-col", visiblePollutants === 0);
+    if (visiblePollutants > 0) {
+      unitGroup.style.gridColumn = `1 / span ${visiblePollutants}`;
+      unitGroup.style.marginRight = hasVisibleOp ? "6px" : "0";
+    }
+  }
+
+  if (visibleWeights.length > 0) {
+    metricsSection.style.setProperty("--col-tracks", visibleWeights.join(" "));
+  }
+}
+
 function applyBrightness(brightness, autoBrightness) {
   let pct = typeof brightness === "number" ? brightness : 100;
   if (autoBrightness) {
@@ -163,6 +227,7 @@ function applyLedState(state) {
   }
 
   applyLogo(state.logoDataUrl);
+  applyVisibleParams(state.visibleParams);
   applyMetrics(state.metrics);
   requestAnimationFrame(fitAllText);
 }

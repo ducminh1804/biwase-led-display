@@ -214,6 +214,11 @@ body {
   gap: 4px;
 }
 
+.metric-col.hidden-col,
+.metric-unit.hidden-col {
+  display: none;
+}
+
 .metric-col {
   background: #06101f;
   border-radius: 3px;
@@ -315,7 +320,12 @@ body {
   50% { opacity: 0.35; }
 }
 
-body.embedded-preview .metric-col {
+body.embedded-preview .metric-col.hidden-col,
+.metric-unit.hidden-col {
+  display: none;
+}
+
+.metric-col {
   cursor: pointer !important;
 }
 
@@ -421,7 +431,12 @@ body.embedded-preview .metric-col:hover {
   gap: 2px;
 }
 
-.tier-s .metric-col {
+.tier-s .metric-col.hidden-col,
+.metric-unit.hidden-col {
+  display: none;
+}
+
+.metric-col {
   grid-template-rows: 28% 1fr;
   border-top-width: 2px;
   padding: 1px;

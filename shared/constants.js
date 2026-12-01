@@ -54,6 +54,14 @@
     });
   }
 
+  function createDefaultVisibleParams() {
+    const visible = {};
+    for (const p of PARAM_DEFS) {
+      visible[p.key] = true;
+    }
+    return visible;
+  }
+
   function createDefaultState() {
     const stations = createDefaultStations();
     return {
@@ -68,6 +76,7 @@
       simIntervalSec: 5,
       activeStationId: 1,
       stations,
+      visibleParams: createDefaultVisibleParams(),
       metrics: { ...stations[0].metrics },
       lastUpdatedAt: null,
     };
@@ -119,6 +128,21 @@
     const active = getActiveStation(state);
     if (active) state.metrics = { ...active.metrics };
     state.lastUpdatedAt = Date.now();
+  }
+
+  function applyVisibleParams(state, patch) {
+    if (!patch || typeof patch !== "object") return;
+    if (!state.visibleParams) state.visibleParams = createDefaultVisibleParams();
+    for (const p of PARAM_DEFS) {
+      if (typeof patch[p.key] === "boolean") {
+        state.visibleParams[p.key] = patch[p.key];
+      }
+    }
+    // Luôn giữ ít nhất 1 chỉ số hiển thị
+    const anyVisible = PARAM_DEFS.some((p) => state.visibleParams[p.key]);
+    if (!anyVisible && PARAM_DEFS[0]) {
+      state.visibleParams[PARAM_DEFS[0].key] = true;
+    }
   }
 
   function applyStationsEnabled(state, enabledMap) {
@@ -177,6 +201,7 @@
     PARAM_DEFS,
     createDefaultMetrics,
     createDefaultStations,
+    createDefaultVisibleParams,
     createDefaultState,
     getEnabledStations,
     getActiveStation,
@@ -184,6 +209,7 @@
     updateActiveMetrics,
     updateAllStationsMetrics,
     applyStationsEnabled,
+    applyVisibleParams,
     scheduleAlignedInterval,
   };
 

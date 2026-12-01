@@ -209,6 +209,9 @@
       if (config.stationsEnabled) {
         C.applyStationsEnabled(st, config.stationsEnabled);
       }
+      if (config.visibleParams) {
+        C.applyVisibleParams(st, config.visibleParams);
+      }
       saveStaticState();
       const payload = buildClientState(st);
       if (staticChannel) staticChannel.postMessage({ type: "state-update", payload });
