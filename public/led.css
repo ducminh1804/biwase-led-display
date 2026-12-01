@@ -313,7 +313,8 @@ body.embedded-preview .metric-col:hover .metric-val {
   justify-content: center;
   font-weight: 700;
   font-size: 1.15cqw;
-  padding: 0 6px;
+  line-height: 1;
+  padding: 4px 6px 0;
 }
 
 .metric-unit:last-child {
@@ -325,10 +326,10 @@ body.embedded-preview .metric-col:hover .metric-val {
 }
 
 .metric-unit sup {
-  font-size: 0.72em;
+  font-size: 0.65em;
   line-height: 0;
   position: relative;
-  top: -0.24em;
+  top: -0.16em;
 }
 
 /* =========================================================
