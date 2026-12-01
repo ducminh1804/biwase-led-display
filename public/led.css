@@ -225,31 +225,35 @@ body {
 }
 
 .metric-col {
-  background: #06101f;
-  border-radius: 3px;
-  border-top: 3px solid #00c8ff;
+  background: transparent;
   display: grid;
   grid-template-rows: 27% 1fr;
-  padding: 4px 8px 6px;
+  gap: 6px;
   min-width: 0;
   overflow: hidden;
 }
 
-.metric-col.group-op {
+.metric-col.group-op .metric-name {
   border-top-color: #ffb800;
 }
 
 /* Khi có cảnh báo / vượt ngưỡng thì thanh màu trên đầu ô đổi theo mức độ */
-.metric-col.state-warn {
+.metric-col.state-warn .metric-name {
   border-top-color: #ffb800;
 }
 
-.metric-col.state-alert {
+.metric-col.state-alert .metric-name {
   border-top-color: #ff3b30;
+}
+
+.metric-col.state-alert .metric-val {
   box-shadow: inset 0 0 0 2px #ff3b30;
 }
 
 .metric-name {
+  background: #06101f;
+  border-radius: 3px;
+  border-top: 3px solid #00c8ff;
   color: #00c8ff;
   display: flex;
   align-items: center;
@@ -257,9 +261,7 @@ body {
   font-weight: 700;
   font-size: 1.31cqw;
   letter-spacing: 0.03em;
-  margin: 0 -8px;
-  padding: 0 8px;
-  border-bottom: 4px solid #000000;
+  padding: 2px 8px 0;
 }
 
 .metric-col.group-op .metric-name {
@@ -274,6 +276,8 @@ body {
 }
 
 .metric-val {
+  background: #06101f;
+  border-radius: 3px;
   color: #00ff88;
   display: flex;
   align-items: center;
@@ -284,7 +288,7 @@ body {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
-  padding: 0 2px;
+  padding: 0 8px;
   white-space: nowrap;
   overflow: hidden;
 }
