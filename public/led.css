@@ -111,25 +111,25 @@ body {
   overflow: hidden;
 }
 
-/* Thứ bậc rõ ràng: Công ty mẹ -> Công ty con (cyan) -> Khu liên hợp (to nhất, trắng sáng) */
+/* Thứ bậc rõ ràng (quy đổi chuẩn theo tỉ lệ bảng 6720×960): Dòng 1,2 = 58 | Dòng 3 = 94 */
 .title-line-1 {
   color: #b8c7d9;
-  font-weight: 500;
-  font-size: 0.98cqw;
+  font-weight: 600;
+  font-size: 0.86cqw;
   letter-spacing: 0.03em;
 }
 
 .title-line-2 {
   color: #00c8ff;
   font-weight: 600;
-  font-size: 1.02cqw;
+  font-size: 0.86cqw;
   letter-spacing: 0.03em;
 }
 
 .title-line-3 {
   color: #ffffff;
-  font-weight: 800;
-  font-size: 1.52cqw;
+  font-weight: 700;
+  font-size: 1.40cqw;
   letter-spacing: 0.04em;
   margin-top: 2px;
 }
@@ -167,7 +167,7 @@ body {
 .station-name {
   color: #ffb800;
   font-weight: 700;
-  font-size: 1.15cqw;
+  font-size: 1.16cqw;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -183,14 +183,14 @@ body {
 .station-clock {
   color: #ffffff;
   font-weight: 700;
-  font-size: 1.45cqw;
+  font-size: 1.79cqw;
   letter-spacing: 0.04em;
 }
 
 .station-date {
   color: #b8c7d9;
-  font-weight: 500;
-  font-size: 1.05cqw;
+  font-weight: 700;
+  font-size: 1.16cqw;
 }
 
 /* =========================================================
@@ -255,7 +255,7 @@ body {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 1.32cqw;
+  font-size: 1.31cqw;
   letter-spacing: 0.03em;
 }
 
@@ -277,7 +277,7 @@ body {
   justify-content: center;
   font-weight: 700;
   font-stretch: condensed;
-  font-size: 2.95cqw;
+  font-size: 2.23cqw;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -350,14 +350,14 @@ body.embedded-preview .metric-col:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 1.15cqw;
+  font-weight: 700;
+  font-size: 1.22cqw;
 }
 
 .unit-group {
   grid-column: 1 / span 7;
   margin-right: 6px;
-  font-size: 1.25cqw;
+  font-size: 1.22cqw;
   color: #00c8ff;
   gap: 0.65cqw;
   padding: 0 0.4cqw;
