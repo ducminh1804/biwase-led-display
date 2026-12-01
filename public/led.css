@@ -204,8 +204,11 @@ body {
 .metrics-section {
   /* Cột 1-7: SO2..PM | Cột 8-11: O2, FLOW (rộng), TEMP, P */
   --col-tracks: 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.9fr 0.85fr 1.65fr 0.95fr 0.95fr;
+  display: grid;
+  grid-template-rows: 81% 19%;
   height: 100%;
   background: #000000;
+  gap: 6px;
 }
 
 .metrics-grid {
@@ -216,7 +219,8 @@ body {
   gap: 6px;
 }
 
-.metric-col.hidden-col {
+.metric-col.hidden-col,
+.metric-unit.hidden-col {
   display: none;
 }
 
@@ -225,7 +229,7 @@ body {
   border-radius: 3px;
   border-top: 3px solid #00c8ff;
   display: grid;
-  grid-template-rows: 22% 1fr 18%;
+  grid-template-rows: 27% 1fr;
   padding: 4px 8px 6px;
   min-width: 0;
   overflow: hidden;
@@ -329,14 +333,41 @@ body.embedded-preview .metric-col:hover {
   background: #0c1c36;
 }
 
-/* Đơn vị nằm gọn bên trong đáy mỗi ô */
+/* =========================================================
+   HÀNG ĐƠN VỊ ĐỒNG BỘ DẠNG THẺ KHỚP CỘT PHÍA TRÊN
+   ========================================================= */
+.units-row {
+  display: grid;
+  grid-template-columns: var(--col-tracks);
+  height: 100%;
+  background: #000000;
+  gap: 6px;
+}
+
 .metric-unit {
-  color: #94a3b8;
+  background: #06101f;
+  border-radius: 3px;
+  color: #cbd5e1;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 1.05cqw;
+  font-size: 1.15cqw;
+  padding: 0 8px;
+}
+
+.unit-group {
+  grid-column: 1 / span 7;
+  color: #38bdf8;
+  gap: 0.8cqw;
+}
+
+.unit-group::before,
+.unit-group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(56, 189, 248, 0.35);
 }
 
 .metric-unit sup {
