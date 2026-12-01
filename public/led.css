@@ -359,15 +359,6 @@ body.embedded-preview .metric-col:hover {
 .unit-group {
   grid-column: 1 / span 7;
   color: #38bdf8;
-  gap: 0.8cqw;
-}
-
-.unit-group::before,
-.unit-group::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(56, 189, 248, 0.35);
 }
 
 .metric-unit sup {
