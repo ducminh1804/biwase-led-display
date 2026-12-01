@@ -517,12 +517,11 @@ body {
 
 .params-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
 .param-chip {
-  grid-column: span 3;
   height: 36px;
   border: 1px solid #353c4a;
   border-radius: 8px;
@@ -539,8 +538,8 @@ body {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.param-chip.span-4 {
-  grid-column: span 4;
+.param-chip.param-chip-all::before {
+  display: none;
 }
 
 .param-chip::before {

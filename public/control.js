@@ -184,21 +184,14 @@ function renderStationsGrid() {
   }
 }
 
-// Thứ tự hiển thị khớp với bảng LED: 7 chất ô nhiễm (4 + 3) + 4 thông số vận hành (4)
-const CHIP_ORDER = ["so2", "co", "no", "no2", "nox", "hcl", "pm", "o2", "flow", "temp", "p"];
-const SPAN_4_KEYS = new Set(["nox", "hcl", "pm"]);
-
 function renderParamsGrid() {
   if (!paramsGrid) return;
   paramsGrid.innerHTML = "";
-  const defMap = new Map(PARAM_DEFS.map((p) => [p.key, p]));
-  for (const key of CHIP_ORDER) {
-    const p = defMap.get(key);
-    if (!p) continue;
+  for (const p of PARAM_DEFS) {
     const isVisible = visibleParams[p.key] !== false;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `param-chip${SPAN_4_KEYS.has(p.key) ? " span-4" : ""}${isVisible ? " active" : ""}`;
+    btn.className = `param-chip${isVisible ? " active" : ""}`;
     btn.textContent = p.label;
     btn.title = isVisible ? `Đang hiện ${p.label} — bấm để ẩn` : `Đang ẩn ${p.label} — bấm để hiện`;
     btn.addEventListener("click", () => {
@@ -216,6 +209,24 @@ function renderParamsGrid() {
     });
     paramsGrid.appendChild(btn);
   }
+
+  // Ô thứ 12 giúp lưới 3×4 cân đối, bấm để hiện lại toàn bộ chỉ số
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "param-chip param-chip-all";
+  allBtn.textContent = "Hiện tất cả";
+  allBtn.addEventListener("click", () => {
+    const patch = {};
+    for (const p of PARAM_DEFS) {
+      visibleParams[p.key] = true;
+      patch[p.key] = true;
+    }
+    renderParamsGrid();
+    syncPreview();
+    transport.updateConfig({ visibleParams: patch });
+    showToast("Đã hiện lại tất cả chỉ số");
+  });
+  paramsGrid.appendChild(allBtn);
 }
 
 function applyState(state) {
