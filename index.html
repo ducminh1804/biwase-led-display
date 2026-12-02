@@ -2,11 +2,81 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./public/control.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biwase LED</title>
-  <script>
-    window.location.replace("./public/control.html");
-  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0f12;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #181b21;
+      color: #f5f5f7;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .card:hover {
+      background: #22262e;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #8e8e93;
+    }
+    .arrow {
+      font-size: 16px;
+      color: #0a84ff;
+      font-weight: 600;
+    }
+  </style>
 </head>
-<body></body>
+<body>
+  <main class="wrap">
+    <h1>Biwase LED</h1>
+    <a class="card" href="./man-ngang-7x1/public/control.html">
+      <div>
+        <div class="title">Bảng ngang 7:1</div>
+        <div class="sub">6720 × 960 mm · P1.86 – P10 (mặc định P2.5 · 2688×384 px)</div>
+      </div>
+      <span class="arrow">Mở →</span>
+    </a>
+    <a class="card" href="./man-dung-leyard-p3076/public/control.html">
+      <div>
+        <div class="title">Bảng đứng Leyard P3.076</div>
+        <div class="sub">2880 × 4800 mm · 220 inch · 936×1560 px (3:5)</div>
+      </div>
+      <span class="arrow">Mở →</span>
+    </a>
+  </main>
+</body>
 </html>

@@ -1,12 +1,12 @@
 {
-  "name": "biwase-led-display",
+  "name": "biwase-led-workspace",
   "version": "1.0.0",
-  "description": "App Desktop trình chiếu bảng quan trắc khí thải BIWASE cho màn hình LED 6720x960mm (7:1)",
-  "main": "app/main.js",
+  "description": "Biwase LED Display — Bảng ngang 7:1 & Bảng đứng Leyard P3.076",
   "scripts": {
-    "start": "electron .",
-    "app": "electron .",
-    "web": "node web/server.js"
+    "start:7x1": "electron man-ngang-7x1/app/main.js",
+    "web:7x1": "node man-ngang-7x1/web/server.js",
+    "start:p3": "electron man-dung-leyard-p3076/app/main.js",
+    "web:p3": "node man-dung-leyard-p3076/web/server.js"
   },
   "dependencies": {},
   "devDependencies": {

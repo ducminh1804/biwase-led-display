@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>BIWASE LED — Leyard P3.076 (936×1560)</title>
+  <link rel="stylesheet" href="led.css" />
+</head>
+<body>
+  <div class="led-stage" id="ledStage">
+    <div class="view view-live active" id="viewLive">
+      <div class="board">
+        <header class="board-header">
+          <div class="header-top">
+            <div class="header-logo">
+              <img id="headerLogoImg" alt="Logo" hidden />
+              <span id="headerLogoText">LOGO</span>
+            </div>
+
+            <div class="header-title">
+              <div class="title-line-1">
+                CÔNG TY CP - TỔNG CÔNG TY NƯỚC - MÔI TRƯỜNG BÌNH DƯƠNG (BIWASE)
+              </div>
+              <div class="title-line-2">
+                CÔNG TY TNHH MTV LIÊN HỢP KHOA HỌC - CÔNG NGHỆ - MÔI TRƯỜNG BIWASE
+              </div>
+              <div class="title-line-3">
+                KHU LIÊN HỢP XỬ LÝ CHẤT THẢI BÌNH DƯƠNG
+              </div>
+            </div>
+          </div>
+
+          <div class="header-station">
+            <div class="station-name" id="ledStationName">TRẠM XỬ LÝ KHÍ THẢI · ỐNG KHÓI 5M</div>
+            <div class="station-time">
+              <span class="station-clock" id="ledClock">00:00:00</span>
+              <span class="station-date" id="ledDate">--/--/----</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="metrics-list" id="metricsList">
+          <div class="metric-row" data-col="so2">
+            <div class="metric-name">SO<sub>2</sub></div>
+            <div class="metric-val empty" data-param="so2">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="co">
+            <div class="metric-name">CO</div>
+            <div class="metric-val empty" data-param="co">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="no">
+            <div class="metric-name">NO</div>
+            <div class="metric-val empty" data-param="no">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="no2">
+            <div class="metric-name">NO<sub>2</sub></div>
+            <div class="metric-val empty" data-param="no2">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="nox">
+            <div class="metric-name">NO<sub>x</sub></div>
+            <div class="metric-val empty" data-param="nox">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="hcl">
+            <div class="metric-name">HCl</div>
+            <div class="metric-val empty" data-param="hcl">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="pm">
+            <div class="metric-name">PM</div>
+            <div class="metric-val empty" data-param="pm">---</div>
+            <div class="metric-unit"><span>mg/Nm<sup>3</sup></span></div>
+          </div>
+
+          <div class="metric-row" data-col="o2">
+            <div class="metric-name">O<sub>2</sub></div>
+            <div class="metric-val empty" data-param="o2">---</div>
+            <div class="metric-unit">%</div>
+          </div>
+
+          <div class="metric-row" data-col="flow">
+            <div class="metric-name">FLOW</div>
+            <div class="metric-val empty" data-param="flow">---</div>
+            <div class="metric-unit"><span>Nm<sup>3</sup>/h</span></div>
+          </div>
+
+          <div class="metric-row" data-col="temp">
+            <div class="metric-name">TEMP</div>
+            <div class="metric-val empty" data-param="temp">---</div>
+            <div class="metric-unit">°C</div>
+          </div>
+
+          <div class="metric-row" data-col="p">
+            <div class="metric-name">P</div>
+            <div class="metric-val empty" data-param="p">---</div>
+            <div class="metric-unit">kPa</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/transport.js"></script>
+  <script src="led.js"></script>
+</body>
+</html>
