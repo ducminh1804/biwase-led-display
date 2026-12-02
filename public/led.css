@@ -57,7 +57,7 @@ body {
 
 .board-header {
   display: grid;
-  grid-template-columns: 8.4% minmax(0, 1fr) 23.5%;
+  grid-template-columns: 8.4% minmax(0, 1fr) 25.47%;
   align-items: stretch;
   background: #000000;
   border-bottom: 2px solid var(--grid-line);
